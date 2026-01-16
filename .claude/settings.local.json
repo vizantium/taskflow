@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(move app frontend )",
+      "Bash(move components frontend )",
+      "Bash(move lib frontend )",
+      "Bash(move public frontend)",
+      "Bash(cmd /c \"move app frontend\\\\ && move components frontend\\\\ && move lib frontend\\\\ && move public frontend\"\")",
+      "Bash(powershell -Command \"Move-Item -Path app,components,lib,public -Destination frontend/\")",
+      "Bash(powershell -Command:*)",
+      "Bash(dir:*)"
+    ]
+  }
+}
