@@ -1,6 +1,8 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import prisma from "./lib/database";
+import authRoutes from "./routes/auth.routes";
 
 dotenv.config();
 
@@ -13,18 +15,27 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'ok',
-    message: 'TechCompare API is running',
-    timestamp: new Date().toISOString()
-  });
+app.get('/api/health', async (req, res) => {
+    try {
+        await prisma.$queryRaw`SELECT 1`;
+        res.json({
+            status: 'ok',
+            message: 'Health Complete',
+            database: 'connected',
+            timestamp: new Date().toISOString()
+
+        })
+    } catch (err) {
+        res.status(500).send({
+            status: 'error',
+            message: 'API running but database error',
+            database: 'disconnected',
+            timestamp: new Date().toISOString()
+        })
+    }
 });
 
-// TODO: Add routes
-// app.use('/api/auth', authRoutes);
-// app.use('/api/users', userRoutes);
+app.use('/api/auth', authRoutes)
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);

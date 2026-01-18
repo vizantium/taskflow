@@ -16,8 +16,22 @@ export const authSchemaSignUp =
             .string()
     }).refine((data) => data.password === data.confirmPassword, {
         message: "Passwords don't match",
-        path: ["confirmPassword"], // показывать ошибку на confirmPassword поле
+        path: ["confirmPassword"],
     });
 
 
 export type authSchemaSignUpType = z.infer<typeof authSchemaSignUp>
+
+export const authSchemaLogin =
+    z.object({
+        email: z
+            .email('Invalid email address')
+            .min(1, "Email is required"),
+        password: z
+            .string()
+            .min(6, 'Password must be at least 6 characters')
+            .max(20, 'Password must be at least 20 characters')
+    })
+
+
+export type authSchemaLoginType = z.infer<typeof authSchemaLogin>
